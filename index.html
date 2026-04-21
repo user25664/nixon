@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nixon Museum Exhibit</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* LUXURY MUSEUM THEME */
+        :root {
+            --gold: #d4af37;
+            --dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --white: #ffffff;
+            --soft-gray: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            padding: 10px 15px;
+            transition: 0.4s ease;
+            font-weight: 600;
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        /* PAGE ENGINE */
+        .page-container {
+            width: 100%;
+            min-height: 100vh;
+            padding-top: 100px;
+            display: none; /* Controlled by JS */
+            animation: slideUp 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* CONTENT STYLING */
+        .content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-size: 3rem;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--soft-gray);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* TIMELINE LOOK */
+        .timeline-item {
+            background: var(--glass);
+            border-left: 3px solid var(--gold);
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .timeline-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(10px);
+        }
+
+        .year {
+            font-weight: bold;
+            color: var(--gold);
+            margin-right: 15px;
+        }
+
+        /* INTERVIEW LOOK */
+        .interview-block {
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .question {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            color: var(--white);
+            font-style: italic;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <button onclick="showPage('intro')" id="btn-intro" class="active">Timeline</button>
+            <button onclick="showPage('election')" id="btn-election">Election</button>
+            <button onclick="showPage('domestic')" id="btn-domestic">USA Issues</button>
+            <button onclick="showPage('foreign')" id="btn-foreign">World Issues</button>
+            <button onclick="showPage('interview')" id="btn-interview">Interview</button>
+            <button onclick="showPage('legacy')" id="btn-legacy">Legacy</button>
+            <button onclick="showPage('sources')" id="btn-sources">Sources</button>
+        </div>
+    </nav>
+
+    <div id="intro" class="page-container active">
+        <div class="content">
+            <h1>Life Timeline</h1>
+            <div class="timeline-item"><span class="year">1913</span> He was born in California in a small house.</div>
+            <div class="timeline-item"><span class="year">1937</span> He finished law school and became a lawyer.</div>
+            <div class="timeline-item"><span class="year">1942</span> He joined the Navy to help in World War Two.</div>
+            <div class="timeline-item"><span class="year">1946</span> He won an election to be in the House of Representatives.</div>
+            <div class="timeline-item"><span class="year">1950</span> He was elected to be a Senator for California.</div>
+            <div class="timeline-item"><span class="year">1952</span> He became the Vice President under Dwight Eisenhower.</div>
+            <div class="timeline-item"><span class="year">1960</span> He lost a big election for President to John Kennedy.</div>
+            <div class="timeline-item"><span class="year">1968</span> He finally won and became the 37th President.</div>
+            <div class="timeline-item"><span class="year">1972</span> He went to China to make friends with their leaders.</div>
+            <div class="timeline-item"><span class="year">1974</span> He had to quit being President because of the Watergate trouble.</div>
+            <div class="timeline-item"><span class="year">1994</span> He passed away after living a very long life.</div>
+        </div>
+    </div>
+
+    <div id="election" class="page-container">
+        <div class="content">
+            <h2>The 1968 Election</h2>
+            <p>In 1968 Richard Nixon ran for President against a man named Hubert Humphrey and another man named George Wallace. The country was in a lot of trouble because people were fighting about the Vietnam War. Many people were also angry about how things were going at home. Nixon promised he would bring peace to the country and help everyone follow the rules again. He called the people who liked him the silent majority because they were not out shouting in the streets.</p>
+            <p>Nixon won the election because he made people feel like things would get back to normal. Even though it was a very close race he got more votes in the end. This result showed that many people in America wanted a leader who was tough and promised to end the war in a smart way. It was a huge win for him after he had lost a different election eight years before.</p>
+        </div>
+    </div>
+
+    <div id="domestic" class="page-container">
+        <div class="content">
+            <h2>Helping the Earth</h2>
+            <p>While Nixon was President the air and water in America were getting very dirty. Many people were worried about nature and how factories were hurting the ground. Nixon decided to do something about it even though he was a leader who usually liked business. He helped start a special group called the EPA which stands for the Environmental Protection Agency. He also signed big laws like the Clean Air Act to make sure people stopped putting bad smoke into the sky.</p>
+            <p>This was very important because it was the first time the government really stepped in to save nature. It made a big difference for everyone living in the country. Because of his choices the water stayed cleaner and the parks were safer for kids to play in. It showed that even a leader who is very serious about politics can care about the trees and the animals too.</p>
+        </div>
+    </div>
+
+    <div id="foreign" class="page-container">
+        <div class="content">
+            <h2>Visiting China</h2>
+            <p>For a very long time the United States and China did not talk to each other. People were afraid of each other and thought there might be a war. Richard Nixon decided to change that and did something very brave. He flew all the way to China to meet with their leaders and talk about peace. No other President had done this before. He wanted to make sure that the big countries in the world could be friends instead of enemies.</p>
+            <p>This trip was a huge deal because it changed how the whole world worked. It made it easier for people to trade things and it made the chance of a big war much smaller. It showed that talking to people you do not agree with can lead to good things. Many people think this was the best thing he ever did while he was the boss of the country.</p>
+        </div>
+    </div>
+
+    <div id="interview" class="page-container">
+        <div class="content">
+            <h2>Talk with the President</h2>
+            
+            <div class="interview-block">
+                <div class="question">1. What was it like growing up in your house?</div>
+                <div class="answer">My family did not have much money at all. We had to work in my dad's store all the time. It taught me that if you want something you have to work harder than everyone else to get it.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">2. Why did you want to go to China?</div>
+                <div class="answer">I saw that the world was too small for big countries to stay mad at each other forever. I wanted to open a door so we could talk and keep our children safe from big wars.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">3. How did you feel about the EPA?</div>
+                <div class="answer">I knew we only had one planet to live on. It was my job to make sure the air stayed fresh for the next group of Americans who would lead the country after me.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">4. What happened with the secret tapes?</div>
+                <div class="answer">I wanted to remember everything that was said in my office so I could write about it later. I did not realize at the time that those tapes would get me into so much trouble with the people.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">5. Was it hard to quit your job as President?</div>
+                <div class="answer">It was the hardest thing I ever had to do in my life. I loved being the leader of this country but I knew I could not lead properly anymore because people had lost their trust in me.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">6. What do you think is your best work?</div>
+                <div class="answer">I think bringing the soldiers home from the war and making peace with other countries was my best work. I wanted to be remembered as a man who made the world more quiet and safe.</div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">7. What is your advice for kids today?</div>
+                <div class="answer">Never give up even if you lose a big race or make a mistake. I lost many times but I kept trying until I reached the top. Just remember to always follow the rules and tell the truth.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="legacy" class="page-container">
+        <div class="content">
+            <h2>The Nixon Legacy</h2>
+            <p>Richard Nixon is remembered in two very different ways. On one hand people think he was a great leader because he helped the Earth and made peace with China. He was very smart and knew a lot about how other countries worked. He helped end the draft so that young men did not have to go to war if they did not want to. Because of these things he shaped the world into a place where countries talk to each other more often.</p>
+            <p>On the other hand people remember him for the Watergate trouble and for quitting his job. This made many Americans feel like they could not trust the government anymore. Even though he did good things the bad things he did are still a big part of his story. He should be remembered as a very hard working man who was brilliant but also made some choices that hurt his reputation forever. He showed us that the President has to be honest to keep the country strong.</p>
+        </div>
+    </div>
+
+    <div id="sources" class="page-container">
+        <div class="content">
+            <h2>Sources</h2>
+            <div class="box" style="background: var(--glass); padding: 30px; border: 1px solid var(--gold);">
+                <p style="font-family: monospace; font-size: 1rem;">
+                    Ambrose, Stephen. Nixon: The Education of a Politician 1913 to 1962. Simon and Schuster, 1987.<br><br>
+                    Black, Conrad. Richard M. Nixon: A Life in Full. PublicAffairs, 2007.<br><br>
+                    Nixon, Richard. RN: The Memoirs of Richard Nixon. Grosset and Dunlap, 1978.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 DIGITAL PRESIDENTIAL ARCHIVE
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-container');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update buttons
+            const buttons = document.querySelectorAll('.nav-links button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
